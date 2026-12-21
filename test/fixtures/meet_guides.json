@@ -296,6 +296,283 @@
           ]
         }
       ]
+    },
+    {
+      "id": "guide_2",
+      "name": "Transformation",
+      "subtitle": "Building Habits That Last on Your GLP-1",
+      "screen1_choice": "Taking my GLP-1 and building habits that last",
+      "screen2_question": "Where do you want to start?",
+      "groups": [
+        {
+          "id": "seeing_yourself",
+          "label": "Seeing yourself",
+          "topics": [
+            {
+              "id": "g2_mirror",
+              "title": "Why you don't see what they see",
+              "sentence": "Seeing your change can take longer than making it.",
+              "we_will_cover": [
+                "Why the mirror can lag behind",
+                "Photos, clothes and other ways to see it",
+                "Getting used to a new reflection",
+                "Naming what you notice with Coach Kaj"
+              ],
+              "question": "How do you feel about what you see right now?",
+              "answers": [
+                "I don't see a change yet",
+                "I see it some days",
+                "I see it, and it feels strange",
+                "I like what I see",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g2_someone_notices",
+              "title": "When someone notices",
+              "sentence": "Comments can feel good, awkward or both, and you choose how to answer.",
+              "we_will_cover": [
+                "Kind words that still feel strange",
+                "Questions you'd rather not answer",
+                "When people treat you differently",
+                "Finding your reply with Coach Kaj"
+              ],
+              "question": "How do comments land for you right now?",
+              "answers": [
+                "They feel good",
+                "They feel awkward",
+                "I wish they'd stop",
+                "No one has said much yet",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g2_family_worries",
+              "title": "When family worries",
+              "sentence": "Worry often comes from love, and you still set the terms.",
+              "we_will_cover": [
+                "Hearing the love under the worry",
+                "Answering questions about your medication",
+                "Kind ways to set a limit",
+                "Planning the talk with Coach Kaj"
+              ],
+              "question": "Who worries the most?",
+              "answers": [
+                "My partner",
+                "My kids",
+                "A parent",
+                "A friend",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g2_progress_feel",
+              "title": "Progress you can feel",
+              "sentence": "Some of the best changes show up in how your days feel.",
+              "we_will_cover": [
+                "Energy, sleep and how clothes fit",
+                "Small wins worth noticing",
+                "Keeping a record that isn't a number",
+                "Celebrating wins with Coach Kaj"
+              ],
+              "question": "Where have you felt a change?",
+              "answers": [
+                "More energy",
+                "Clothes fit differently",
+                "Moving more easily",
+                "Calmer around food",
+                "Not sure yet",
+                "Something else"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "getting_stronger",
+          "label": "Getting stronger",
+          "topics": [
+            {
+              "id": "g1_getting_fit",
+              "title": "Getting fit, and staying fit",
+              "sentence": "You're ready to train. Let's make it count.",
+              "we_will_cover": [
+                "Keeping your muscle while your body changes",
+                "Tracking progress beyond the scale",
+                "Fueling workouts when your appetite is low",
+                "Staying consistent with Coach Kaj in your corner"
+              ],
+              "question": "What does fit look like for you right now?",
+              "answers": [
+                "Lifting heavier",
+                "Walking more",
+                "An exercise class",
+                "Building muscle",
+                "Getting back into it",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g2_strength",
+              "title": "Keeping your strength",
+              "sentence": "Strength helps you carry groceries, climb stairs and keep your balance.",
+              "we_will_cover": [
+                "Why strength matters as your body changes",
+                "Simple moves at home, no gym needed",
+                "Talking to your doctor if something hurts",
+                "Planning strength days with Coach Kaj"
+              ],
+              "question": "What would you like more strength for?",
+              "answers": [
+                "Everyday tasks",
+                "Keeping my balance",
+                "Playing with kids or grandkids",
+                "Feeling strong in my body",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g2_protein",
+              "title": "Protein, made simple",
+              "sentence": "Easy ways to fit protein into the way you already eat.",
+              "we_will_cover": [
+                "Protein foods you already like",
+                "Protein when you're not very hungry",
+                "Asking your prescriber what's right for you",
+                "Quick protein ideas from Coach Kaj"
+              ],
+              "question": "What would help most with protein?",
+              "answers": [
+                "Quick ideas",
+                "Breakfast",
+                "Snacks",
+                "Meals I can make ahead",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g2_rest_sleep",
+              "title": "Rest and sleep",
+              "sentence": "Rest is part of getting stronger, not a break from it.",
+              "we_will_cover": [
+                "Rest days that count too",
+                "A wind down that fits your evening",
+                "When to ask your doctor about sleep",
+                "Checking in on your sleep with Coach Kaj"
+              ],
+              "question": "What would help your rest most?",
+              "answers": [
+                "Falling asleep",
+                "Staying asleep",
+                "Taking rest days",
+                "Winding down at night",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_midlife",
+              "title": "Your body in midlife",
+              "sentence": "Your body is changing two ways at once: the medication, and midlife.",
+              "we_will_cover": [
+                "Shifts in sleep, mood and energy",
+                "Telling which change is which",
+                "Noticing your patterns with Coach Kaj",
+                "What to ask your doctor about hormones"
+              ],
+              "question": "What does midlife bring up most right now?",
+              "answers": [
+                "Sleep",
+                "Mood",
+                "Energy",
+                "My body changed the rules",
+                "Something else"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "making_habits_last",
+          "label": "Making habits last",
+          "topics": [
+            {
+              "id": "g1_slow_start",
+              "title": "When nothing seems to change yet",
+              "sentence": "Change can be happening before you can see it.",
+              "we_will_cover": [
+                "Early signs of progress",
+                "Staying with your habits while you wait",
+                "Questions to bring to your prescriber",
+                "Talking it through with Coach Kaj"
+              ],
+              "question": "What feels slow right now?",
+              "answers": [
+                "The scale",
+                "How I look",
+                "My energy",
+                "My habits",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g2_own_habits",
+              "title": "Habits that fit your life",
+              "sentence": "A habit lasts when it feels like yours, not someone else's plan.",
+              "we_will_cover": [
+                "Habits that already feel natural",
+                "Trading a rule for a choice",
+                "Linking a new habit to an old one",
+                "Shaping your habits with Coach Kaj"
+              ],
+              "question": "Which habit do you most want to keep?",
+              "answers": [
+                "Regular meals",
+                "Moving my body",
+                "Drinking water",
+                "Going to bed earlier",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g2_eating_out",
+              "title": "Eating out and social plans",
+              "sentence": "Good food and good company still belong in your life.",
+              "we_will_cover": [
+                "Ordering when your appetite is smaller",
+                "Saying no thanks without explaining",
+                "Holidays, parties and travel",
+                "Planning ahead with Coach Kaj"
+              ],
+              "question": "What comes up most for you?",
+              "answers": [
+                "Restaurants",
+                "Family dinners",
+                "Parties and holidays",
+                "Travel",
+                "Drinks with friends",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g2_back_on_track",
+              "title": "Getting back on track",
+              "sentence": "A slip is part of building a habit, not the end of it.",
+              "we_will_cover": [
+                "Letting go of all or nothing",
+                "Finding the smallest next step",
+                "What a slip can teach you",
+                "Restarting with Coach Kaj, no judgment"
+              ],
+              "question": "What would help you restart?",
+              "answers": [
+                "One small step",
+                "A plan for busy days",
+                "Someone to check in",
+                "Being kinder to myself",
+                "Something else"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
