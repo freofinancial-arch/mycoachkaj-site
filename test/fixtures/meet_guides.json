@@ -573,6 +573,268 @@
           ]
         }
       ]
+    },
+    {
+      "id": "guide_3",
+      "name": "Ascent",
+      "subtitle": "Coming Off Your GLP-1, and Life After",
+      "screen1_choice": "In maintenance, coming off, or life after GLP-1",
+      "screen2_question": "Where do you want to start?",
+      "groups": [
+        {
+          "id": "keeping_what_you_built",
+          "label": "Keeping what you built",
+          "topics": [
+            {
+              "id": "g3_keep_habits",
+              "title": "Keeping your habits going",
+              "sentence": "The habits you built are yours to keep.",
+              "we_will_cover": [
+                "The habits that matter most to you",
+                "Protecting them on busy days",
+                "What to do when one slips",
+                "Keeping them going with Coach Kaj"
+              ],
+              "question": "What makes a habit hard to keep going?",
+              "answers": [
+                "A busy schedule",
+                "Stress",
+                "Getting bored with it",
+                "Changes in my routine",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g3_food_noise_back",
+              "title": "When the food noise comes back",
+              "sentence": "Food noise can return, and you can have a plan for it.",
+              "we_will_cover": [
+                "Telling hunger from food noise",
+                "The times of day it gets loud",
+                "What to do in the moment",
+                "Texting Coach Kaj when it gets loud"
+              ],
+              "question": "When is food noise loudest for you?",
+              "answers": [
+                "In the afternoon",
+                "At night",
+                "When I'm stressed",
+                "When I'm bored",
+                "It's quiet right now",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g3_muscle",
+              "title": "Why muscle matters now",
+              "sentence": "Muscle helps you stay strong, steady and independent.",
+              "we_will_cover": [
+                "What muscle does for you every day",
+                "Simple ways to build it at home",
+                "Checking with your doctor before you start",
+                "Building a strength routine with Coach Kaj"
+              ],
+              "question": "What would help you build muscle?",
+              "answers": [
+                "Knowing where to start",
+                "Moves I can do at home",
+                "Making time for it",
+                "Staying with it",
+                "I'm already doing it",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_midlife",
+              "title": "Your body in midlife",
+              "sentence": "Your body is changing two ways at once: the medication, and midlife.",
+              "we_will_cover": [
+                "Shifts in sleep, mood and energy",
+                "Telling which change is which",
+                "Noticing your patterns with Coach Kaj",
+                "What to ask your doctor about hormones"
+              ],
+              "question": "What does midlife bring up most right now?",
+              "answers": [
+                "Sleep",
+                "Mood",
+                "Energy",
+                "My body changed the rules",
+                "Something else"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coming_off",
+          "label": "Coming off your GLP-1",
+          "topics": [
+            {
+              "id": "g3_getting_ready",
+              "title": "Getting ready to come off",
+              "sentence": "Your prescriber guides the medication, and you can get your habits ready.",
+              "we_will_cover": [
+                "Questions to bring to your prescriber",
+                "Habits to have in place first",
+                "Who you want in your corner",
+                "Making your plan with Coach Kaj"
+              ],
+              "question": "Where are you with coming off?",
+              "answers": [
+                "Just thinking about it",
+                "Talking with my prescriber",
+                "Coming off now",
+                "My cost or coverage changed",
+                "I've already stopped",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g3_appetite_back",
+              "title": "When your appetite comes back",
+              "sentence": "Hunger is a normal signal, and you can plan good meals around it.",
+              "we_will_cover": [
+                "Meals that satisfy you",
+                "Regular meals that fit your day",
+                "Noticing hungry and noticing full",
+                "Easy meal ideas from Coach Kaj"
+              ],
+              "question": "What would help most with meals right now?",
+              "answers": [
+                "Meals that keep me full",
+                "Easy snacks",
+                "Knowing when I'm full",
+                "Cooking for my family",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g3_daily_plan",
+              "title": "Your daily plan after you stop",
+              "sentence": "A simple plan gives your day a shape you can count on.",
+              "we_will_cover": [
+                "Meals, movement and sleep in one plan",
+                "Mornings that start you off well",
+                "A backup plan for hard days",
+                "Adjusting your plan with Coach Kaj"
+              ],
+              "question": "Which part of your day needs a plan first?",
+              "answers": [
+                "Mornings",
+                "My workday",
+                "Evenings",
+                "Weekends",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g3_accountable",
+              "title": "Staying accountable",
+              "sentence": "A promise to yourself is easier to keep when someone asks about it.",
+              "we_will_cover": [
+                "Choosing what you want to be asked about",
+                "Check ins that help, not nag",
+                "What to do after a missed day",
+                "How Coach Kaj checks in on what you said you want"
+              ],
+              "question": "What kind of check in helps you most?",
+              "answers": [
+                "A gentle reminder",
+                "A direct question",
+                "Celebrating what I did",
+                "Help when I get off track",
+                "Something else"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "life_after",
+          "label": "Life after",
+          "topics": [
+            {
+              "id": "g3_keep_weight_off",
+              "title": "Keeping the weight off",
+              "sentence": "Let's build a plan around the life you have.",
+              "we_will_cover": [
+                "What has worked for you so far",
+                "The early signs you want to notice",
+                "What you'll do when you see one",
+                "Building your plan with Coach Kaj"
+              ],
+              "question": "What would you notice first if things started to shift?",
+              "answers": [
+                "How my clothes fit",
+                "My energy",
+                "How I'm eating",
+                "How much I'm moving",
+                "The scale",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g3_weight_back",
+              "title": "If the weight starts coming back",
+              "sentence": "Weight can come back for many reasons, and you have a next step.",
+              "we_will_cover": [
+                "Talking to yourself with kindness",
+                "One habit to pick back up first",
+                "What to ask your prescriber",
+                "Finding your next step with Coach Kaj"
+              ],
+              "question": "What would help you most right now?",
+              "answers": [
+                "One small step",
+                "Someone to talk to",
+                "Understanding what changed",
+                "Getting back to a routine",
+                "Planning ahead, just in case",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g3_busy_weeks",
+              "title": "Holidays, travel and busy weeks",
+              "sentence": "Your routine can bend and still be yours.",
+              "we_will_cover": [
+                "Simple habits that travel well",
+                "Enjoying the food and the people",
+                "Getting back to your routine after",
+                "Planning your busy weeks with Coach Kaj"
+              ],
+              "question": "What's coming up for you?",
+              "answers": [
+                "A holiday or party",
+                "A trip",
+                "A busy stretch at work",
+                "Family visiting",
+                "Nothing yet, I'm planning ahead",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g3_next_goal",
+              "title": "Setting your next goal",
+              "sentence": "Your next goal can be about anything you want more of.",
+              "we_will_cover": [
+                "Goals that aren't about weight",
+                "Picking one that excites you",
+                "Breaking it into small steps",
+                "Working toward it with Coach Kaj"
+              ],
+              "question": "What do you want more of next?",
+              "answers": [
+                "Strength",
+                "Time with people I love",
+                "Travel and fun",
+                "Something new to learn",
+                "I'm not sure yet",
+                "Something else"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
