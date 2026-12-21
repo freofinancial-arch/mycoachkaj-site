@@ -102,6 +102,7 @@ textarea.in{min-height:96px;resize:vertical}
     no: "No.",
     allSet: "You're all set, ",
     textSoon: "Coach Kaj will text you in a moment.",
+    sendFailed: "That didn't go through. Please try again.",   // Barth, Dec 20, about 10:30 p.m. Eastern
     dot: " \u00b7 "
   };
 
@@ -234,13 +235,16 @@ textarea.in{min-height:96px;resize:vertical}
       s.appendChild(el("p", "q", WORDS.safety));
       var o = el("div", "opts");
       o.appendChild(choice(WORDS.yes, function () { firstName = inp.value; go("ended"); }));
+      var failed = el("p", "msg", WORDS.sendFailed); failed.id = "send-failed"; failed.hidden = true; failed.setAttribute("role", "alert");
       var no = choice(WORDS.no, function () {
+        failed.hidden = true;
         firstName = inp.value;
         if (!firstName.trim()) { msg.hidden = false; inp.focus(); return; }
-        send(no);
+        send(no, failed);
       });
       o.appendChild(no);
       s.appendChild(o);
+      s.appendChild(failed);
     },
     // Screen 7.
     done: function (s) {
@@ -277,7 +281,7 @@ textarea.in{min-height:96px;resize:vertical}
   }
 
   // Sends exactly once. The button stays disabled while it is in flight.
-  function send(btn) {
+  function send(btn, failed) {
     if (sending) return;
     sending = true;
     btn.disabled = true;
@@ -296,7 +300,8 @@ textarea.in{min-height:96px;resize:vertical}
       if (r.status === 404) { toSurvey(); return; }
       throw new Error("status " + r.status);
     }).catch(function () {
-      // No approved words for a failure. She can tap again.
+      // The approved line shows under the buttons. It clears when she taps again.
+      failed.hidden = false;
       sending = false;
       btn.disabled = false;
     });

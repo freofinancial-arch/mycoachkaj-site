@@ -247,15 +247,21 @@ test('"Something else" sends her own words', async () => {
   await page.close();
 });
 
-test('a failed send shows no words and lets her tap again', async () => {
+test('a failed send shows the approved line under the buttons, and it clears when she taps again', async () => {
   const { page, posts } = await open({ postStatus: 503, postBody: { error: 'busy' } });
   const topic = await toWaterQuestion(page);
   await tapExact(page, topic.answers[0]);
   await screen(page, 'name');
+  assert.ok(!(await page.isVisible('#send-failed')));
   await page.fill('#first', 'Barth');
   await tapExact(page, 'No.');
-  await page.waitForFunction(() => !document.querySelectorAll('.btn')[1].disabled);
+  await page.waitForSelector('#send-failed', { state: 'visible' });
+  assert.strictEqual(await page.textContent('#send-failed'), "That didn't go through. Please try again.");
+  const order = await page.$eval('[data-screen="name"]', s => [...s.children].map(c => c.id || c.className));
+  assert.ok(order.indexOf('send-failed') > order.indexOf('opts'));
   assert.strictEqual(posts.length, 1);
-  assert.ok(await page.$('[data-screen="name"]'));
+  await page.route(`${ENDPOINT}/meet/**`, r => new Promise(() => {}));   // the next send hangs, so the line must clear on the tap itself
+  await tapExact(page, 'No.');
+  assert.ok(!(await page.isVisible('#send-failed')));
   await page.close();
 });
