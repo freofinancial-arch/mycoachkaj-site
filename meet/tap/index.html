@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Coach Kaj</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF6F3">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap">
+<!-- E12x, the tap flow (Barth, Dec 16 to Dec 20, 2026). Text 3 links to mycoachkaj.com/meet/ plus her code; 404.html sends that here as ?c=<code>.
+     Plain /meet is not this page: it still opens the survey (Barth, Dec 20, 9:39 p.m.).
+
+     Every word she reads is RED and approved. The words below come from two places only:
+       1. The guide data the Caerus server returns for her code (guides/guide_topics.json, approved Dec 20).
+          A guide with no data is not returned, so Transformation and Ascent appear on Screen 1 when their data is added.
+       2. The WORDS block in the script, copied from the approved screens (Dec 20, 9:02 and 9:41 p.m.)
+          and, for the eating disorder end screen, from /join word for word.
+     Change none of them here. A change is Barth's, and is made at the source.
+
+     The page never learns her phone number. The server finds her from the code. -->
+<style>
+:root{
+  --bg:#FBF6F3;--ink:#3A1B32;--soft:#6A4A60;--plum:#86587A;--deep:#5E3350;--blush:#F2C6CF;--line:#EBDDE5;--circle:#F6E3E7;--err:#A3304F;
+  --display:"Gloock","Iowan Old Style",Georgia,serif;
+  --body:"Figtree",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gl:max(18px, env(safe-area-inset-left, 0px));--gr:max(18px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.col{width:100%;max-width:520px;margin:0 auto;padding:0 var(--gr) 32px var(--gl)}
+.top{display:flex;align-items:center;height:60px}
+.back{width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:-4px;text-decoration:none}
+.back span{width:36px;height:36px;border-radius:50%;background:var(--circle);color:var(--deep);font-size:26px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding-bottom:3px}
+.screen{display:flex;flex-direction:column;gap:16px;padding-top:4px;animation:rise .25s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.crumb{margin:0;font-size:13px;color:var(--plum);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(27px,7.4vw,32px);line-height:1.15;margin:0;outline:none;text-wrap:balance}
+h1.big{font-size:clamp(32px,9vw,40px)}
+h2{font-family:var(--display);font-weight:400;font-size:21px;margin:6px 0 0}
+p{margin:0}
+.sentence{font-size:18px;color:var(--soft)}
+.points{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--soft)}
+.points li{display:flex;gap:10px;align-items:baseline}
+.points li::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--plum);transform:translateY(-2px)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:13px 16px;text-align:left;font:inherit;font-size:17px;color:var(--ink);
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;box-shadow:0 1px 2px rgba(58,27,50,.05);transition:border-color .15s ease,transform .1s ease}
+.btn:hover{border-color:var(--plum)}
+.btn:active{transform:scale(.99)}
+.btn .t{flex:1}
+.btn .g{color:var(--plum);font-size:22px;line-height:1}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.primary{background:var(--plum);border-color:var(--plum);color:#fff;justify-content:center;font-weight:600;text-align:center}
+.btn.primary .t{flex:0 1 auto}
+.btn.primary:hover{background:var(--deep);border-color:var(--deep)}
+.field{display:flex;flex-direction:column;gap:8px}
+.in{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;min-height:52px}
+.in:focus{outline:2px solid var(--plum);outline-offset:1px}
+textarea.in{min-height:96px;resize:vertical}
+.own{display:flex;gap:10px;align-items:flex-end}
+.own .in{flex:1}
+.go{flex:0 0 52px;height:52px;border-radius:50%;border:0;background:var(--plum);color:#fff;font-size:28px;line-height:1;cursor:pointer;padding-bottom:4px}
+.go:disabled{opacity:.5}
+.msg{color:var(--err);font-size:16px}
+.q{font-size:18px;margin-top:6px}
+.prose{display:flex;flex-direction:column;gap:14px;color:var(--soft)}
+.prose .phone{font-family:var(--display);font-size:24px;color:var(--ink)}
+.home{margin-top:8px;justify-content:center;text-decoration:none}
+.home .t{flex:0 1 auto}
+</style>
+</head>
+<body>
+<div class="col">
+  <div class="top"><button type="button" class="back" id="back" aria-label="Back"><span aria-hidden="true">&lsaquo;</span></button></div>
+  <main id="main" aria-live="polite"></main>
+</div>
+<script src="/config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // RED, approved. Copied exactly. See the comment in <head>.
+  var WORDS = {
+    screen1: "Where are you in your GLP-1 journey?",
+    pickOne: "Pick one",
+    weWillCover: "What we'll cover",
+    startTopic: "Start this topic",
+    somethingElse: "Something else",
+    almostThere: "Almost there",
+    callYou: "What should Coach Kaj call you?",
+    namePlaceholder: "Your first name",
+    nameMissing: "Add your first name so Coach Kaj knows what to call you.",
+    safety: "Are you being treated for an eating disorder, or have you been in the last year?",
+    yes: "Yes.",
+    no: "No.",
+    allSet: "You're all set, ",
+    textSoon: "Coach Kaj will text you in a moment.",
+    dot: " \u00b7 "
+  };
+
+  var ENDPOINT = (window.KAJ_SITE && window.KAJ_SITE.endpoint) || "https://caerus-production.up.railway.app";
+  var code = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
+  var main = document.getElementById("main");
+  var backBtn = document.getElementById("back");
+
+  var guides = [];
+  var pick = { guide: null, group: null, topic: null, answer: null, own: false };
+  var firstName = "";
+  var stack = [];        // screens she has passed, for the back arrow
+  var current = null;
+  var sending = false;
+
+  function toSurvey() { location.replace("/meet"); }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function choice(label, onTap, glyph) {
+    var b = el("button", "btn");
+    b.type = "button";
+    b.appendChild(el("span", "t", label));
+    var g = el("span", "g", glyph || "\u203a"); g.setAttribute("aria-hidden", "true");
+    b.appendChild(g);
+    b.addEventListener("click", onTap);
+    return b;
+  }
+  function crumb(text) { return el("p", "crumb", text); }
+  function heading(text, big) { var h = el("h1", big ? "big" : null, text); h.tabIndex = -1; return h; }
+  function shortTitle(t) { var i = t.indexOf(","); return i > 0 ? t.slice(0, i) : t; }
+
+  function show(name, push) {
+    if (push && current) stack.push(current);
+    current = name;
+    main.innerHTML = "";
+    var s = el("section", "screen");
+    s.setAttribute("data-screen", name);
+    SCREENS[name](s);
+    main.appendChild(s);
+    var h = s.querySelector("h1"); if (h) h.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    if (push) history.pushState({ tap: stack.length }, "");
+  }
+  function go(name) { show(name, true); }
+  function back() {
+    if (sending) return;
+    if (!stack.length) { location.href = "/"; return; }
+    show(stack.pop(), false);
+  }
+  backBtn.addEventListener("click", function () { if (stack.length) history.back(); else back(); });
+  window.addEventListener("popstate", function () { back(); });
+
+  var SCREENS = {
+    // Screen 1. Only guides with data are returned, so only they are offered.
+    guide: function (s) {
+      s.appendChild(heading(WORDS.screen1));
+      var o = el("div", "opts");
+      guides.forEach(function (g) {
+        o.appendChild(choice(g.screen1_choice, function () { pick.guide = g; go("group"); }));
+      });
+      s.appendChild(o);
+    },
+    // Screen 2. Her guide's groups.
+    group: function (s) {
+      var g = pick.guide;
+      s.appendChild(crumb(g.name + WORDS.dot + g.subtitle));
+      s.appendChild(heading(g.screen2_question));
+      var o = el("div", "opts");
+      g.groups.forEach(function (gr) {
+        o.appendChild(choice(gr.label, function () { pick.group = gr; go("topics"); }));
+      });
+      s.appendChild(o);
+    },
+    // Screen 3. The group she tapped, and its topics.
+    topics: function (s) {
+      s.appendChild(crumb(pick.guide.name + WORDS.dot + WORDS.pickOne));
+      s.appendChild(heading(pick.group.label, true));
+      var o = el("div", "opts");
+      pick.group.topics.forEach(function (t) {
+        o.appendChild(choice(t.title, function () { pick.topic = t; go("topic"); }));
+      });
+      s.appendChild(o);
+    },
+    // Screen 4. The topic page.
+    topic: function (s) {
+      var t = pick.topic;
+      s.appendChild(crumb(pick.guide.name + WORDS.dot + pick.group.label));
+      s.appendChild(heading(t.title));
+      s.appendChild(el("p", "sentence", t.sentence));
+      s.appendChild(el("h2", null, WORDS.weWillCover));
+      var ul = el("ul", "points");
+      t.we_will_cover.forEach(function (p) { ul.appendChild(el("li", null, p)); });
+      s.appendChild(ul);
+      var b = el("button", "btn primary"); b.type = "button";
+      b.appendChild(el("span", "t", WORDS.startTopic));
+      b.addEventListener("click", function () { go("question"); });
+      s.appendChild(b);
+    },
+    // Screen 5. One tap moves her on. "Something else" opens a box for her own words.
+    question: function (s) {
+      var t = pick.topic;
+      s.appendChild(crumb(shortTitle(t.title) + WORDS.dot + WORDS.pickOne));
+      s.appendChild(heading(t.question));
+      var o = el("div", "opts");
+      t.answers.forEach(function (a) {
+        if (a === WORDS.somethingElse) {
+          o.appendChild(choice(a, function () { openOwn(s); }, "\u270e"));
+        } else {
+          o.appendChild(choice(a, function () { pick.answer = a; pick.own = false; go("name"); }));
+        }
+      });
+      s.appendChild(o);
+    },
+    // Screen 6. Her name and the safety question. "No." sends; there is no other send button.
+    name: function (s) {
+      s.appendChild(heading(WORDS.almostThere));
+      var f = el("div", "field");
+      var lab = el("label", "q", WORDS.callYou); lab.htmlFor = "first";
+      var msg = el("p", "msg", WORDS.nameMissing); msg.id = "name-missing"; msg.hidden = true; msg.setAttribute("role", "alert");
+      var inp = el("input", "in"); inp.id = "first"; inp.type = "text"; inp.maxLength = 40;
+      inp.autocomplete = "given-name"; inp.autocapitalize = "words"; inp.placeholder = WORDS.namePlaceholder; inp.value = firstName;
+      inp.addEventListener("input", function () { firstName = inp.value; if (inp.value.trim()) msg.hidden = true; });
+      f.appendChild(lab); f.appendChild(msg); f.appendChild(inp);
+      s.appendChild(f);
+      s.appendChild(el("p", "q", WORDS.safety));
+      var o = el("div", "opts");
+      o.appendChild(choice(WORDS.yes, function () { firstName = inp.value; go("ended"); }));
+      var no = choice(WORDS.no, function () {
+        firstName = inp.value;
+        if (!firstName.trim()) { msg.hidden = false; inp.focus(); return; }
+        send(no);
+      });
+      o.appendChild(no);
+      s.appendChild(o);
+    },
+    // Screen 7.
+    done: function (s) {
+      s.appendChild(heading(WORDS.allSet + firstName.trim()));
+      s.appendChild(el("p", "sentence", WORDS.textSoon));
+    },
+    // The approved eating disorder end screen, copied word for word from /join. Nothing is saved.
+    ended: function (s) {
+      var first = esc(firstName.trim()) || "friend";
+      s.innerHTML = '<h1 tabindex="-1">Thank you for trusting us with that, ' + first + '.</h1><div class="prose"><p>Kaj coaches around food and daily habits. Right now, that focus could work against your recovery, and your recovery matters more than anything we offer.</p>' +
+        '<p>If you would like support, the National Alliance for Eating Disorders has a free helpline staffed by licensed therapists:</p><p class="phone">(866) 662 1235</p><p>Weekdays, 9 a.m. to 7 p.m. Eastern.</p>' +
+        '<p>If you are in danger right now, call or text <b class="phone" style="font-size:20px">988</b>.</p></div>' +
+        '<a class="btn home" href="/"><span class="t">Back to My Coach Kaj</span></a>';
+    }
+  };
+
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  // "Something else": a box for her own words under the answers. The arrow moves her on.
+  function openOwn(s) {
+    if (s.querySelector(".own")) { s.querySelector(".own textarea").focus(); return; }
+    var w = el("div", "own");
+    var ta = el("textarea", "in"); ta.maxLength = 300; ta.setAttribute("aria-label", WORDS.somethingElse);
+    var b = el("button", "go", "\u203a"); b.type = "button"; b.setAttribute("aria-label", "Continue"); b.disabled = true;
+    ta.addEventListener("input", function () { b.disabled = !ta.value.trim(); });
+    b.addEventListener("click", function () {
+      var v = ta.value.replace(/\s+/g, " ").trim();
+      if (!v) return;
+      pick.answer = v; pick.own = true; go("name");
+    });
+    w.appendChild(ta); w.appendChild(b);
+    s.appendChild(w);
+    ta.focus();
+  }
+
+  // Sends exactly once. The button stays disabled while it is in flight.
+  function send(btn) {
+    if (sending) return;
+    sending = true;
+    btn.disabled = true;
+    fetch(ENDPOINT + "/meet/" + encodeURIComponent(code), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        first_name: firstName.trim(),
+        guide_id: pick.guide.id,
+        topic_id: pick.topic.id,
+        answer: pick.answer,
+        own: pick.own
+      })
+    }).then(function (r) {
+      if (r.ok) { stack = []; sending = false; show("done", false); return; }
+      if (r.status === 404) { toSurvey(); return; }
+      throw new Error("status " + r.status);
+    }).catch(function () {
+      // No approved words for a failure. She can tap again.
+      sending = false;
+      btn.disabled = false;
+    });
+  }
+
+  if (!/^[a-z2-9]{6}$/.test(code)) { toSurvey(); return; }
+  fetch(ENDPOINT + "/meet/" + encodeURIComponent(code))
+    .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
+    .then(function (data) {
+      guides = (data && data.guides) || [];
+      if (!guides.length) { toSurvey(); return; }
+      history.replaceState({ tap: 0 }, "");
+      show("guide", false);
+    })
+    .catch(toSurvey);
+})();
+</script>
+</body>
+</html>

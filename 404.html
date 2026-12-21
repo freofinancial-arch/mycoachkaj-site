@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Coach Kaj</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+<!-- E12x, the tap flow (Barth, Dec 20, 9:38 and 9:39 p.m.). GitHub Pages serves this page for any path that has no file.
+     Text 3 carries mycoachkaj.com/meet/ plus her code. That path has no file, so it lands here and goes to the tap flow page.
+     Plain /meet still has its own file, meet/index.html, and still opens the survey. No words of its own.
+     Any other missing path goes to the home page. -->
+<style>html,body{margin:0;background:#FBF6F3}</style>
+<script>
+(function () {
+  var m = /^\/meet\/([A-Za-z0-9]{4,12})\/?$/.exec(location.pathname || "");
+  location.replace(m ? "/meet/tap/?c=" + encodeURIComponent(m[1].toLowerCase()) : "/");
+})();
+</script>
+</head>
+<body></body>
+</html>

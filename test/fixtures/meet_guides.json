@@ -1,0 +1,301 @@
+{
+  "guides": [
+    {
+      "id": "guide_1",
+      "name": "Momentum",
+      "subtitle": "Early Wins on Your GLP-1",
+      "screen1_choice": "Brand new, or starting my GLP-1 again",
+      "screen2_question": "Where do you want to start?",
+      "groups": [
+        {
+          "id": "choosing_yourself",
+          "label": "Choosing yourself",
+          "topics": [
+            {
+              "id": "g1_reason",
+              "title": "Your reason for starting",
+              "sentence": "A reason carries you when the newness wears off.",
+              "we_will_cover": [
+                "Why you chose this, in your words",
+                "Why this is not the easy way",
+                "A picture of your life, not a number",
+                "How Coach Kaj reminds you of your reason on hard days"
+              ],
+              "question": "When this works, what will you do more of?",
+              "answers": [
+                "Keep up with the people I love",
+                "Move without thinking about it",
+                "Wear what I want",
+                "Feel like myself again",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_starting_again",
+              "title": "Starting again",
+              "sentence": "Starting again is not starting from zero.",
+              "we_will_cover": [
+                "Letting go of the word failed",
+                "What you learned last time",
+                "One thing to do differently",
+                "How Coach Kaj checks in before you drift"
+              ],
+              "question": "What do you want to be different this time?",
+              "answers": [
+                "Someone to check in with",
+                "Habits before I need them",
+                "Being kinder to myself",
+                "A plan for when I stop",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_who_you_tell",
+              "title": "Who you tell, and what you say",
+              "sentence": "Who knows is your call, and so is what you say.",
+              "we_will_cover": [
+                "Telling everyone, no one, or a few",
+                "One true sentence that feels like yours",
+                "Handling comments and questions",
+                "Practicing your words with Coach Kaj first"
+              ],
+              "question": "Who have you told so far?",
+              "answers": [
+                "No one yet",
+                "My partner",
+                "Family",
+                "Friends",
+                "Most people",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_your_corner",
+              "title": "Someone in your corner",
+              "sentence": "Change lasts longer when someone remembers what you want.",
+              "we_will_cover": [
+                "Why doing this alone feels heavy",
+                "Who already cheers you on",
+                "What you wish someone would ask you",
+                "Texting Coach Kaj when life gets tough"
+              ],
+              "question": "What would help most from someone in your corner?",
+              "answers": [
+                "A check in when I go quiet",
+                "Someone to tell the small wins",
+                "A nudge back to my plan",
+                "Someone who just listens",
+                "Something else"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "caring_for_your_body",
+          "label": "Caring for your body",
+          "topics": [
+            {
+              "id": "g1_shot_day",
+              "title": "Getting ready for your shot day",
+              "sentence": "Every woman's shot day feels different, so let's plan around yours.",
+              "we_will_cover": [
+                "Noticing how you feel that day and the next",
+                "Meals and water around shot day",
+                "Planning your shot day with Coach Kaj",
+                "What to bring to your prescriber"
+              ],
+              "question": "What makes shot day hardest?",
+              "answers": [
+                "Planning meals",
+                "Feeling off after",
+                "Remembering water",
+                "Fitting it into my week",
+                "Nothing yet, I'm new",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_body_off",
+              "title": "When your body feels off",
+              "sentence": "Your body is adjusting, and you can learn what helps.",
+              "we_will_cover": [
+                "Spotting your patterns with Coach Kaj",
+                "Getting through work and busy days",
+                "Family meals and eating out when you feel off",
+                "Knowing what goes to your prescriber"
+              ],
+              "question": "When your body feels off, what's hardest?",
+              "answers": [
+                "Getting through work",
+                "Family meals or eating out",
+                "Worrying it won't pass",
+                "Feeling sick in public",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_eating_well",
+              "title": "Meals when your appetite changes",
+              "sentence": "Hunger is quieter now, so meals need a new plan.",
+              "we_will_cover": [
+                "Easy meal ideas with Coach Kaj, built around your day",
+                "Protein and something fresh",
+                "Eating at work",
+                "Cooking for others when you're not hungry"
+              ],
+              "question": "What makes eating harder right now?",
+              "answers": [
+                "I'm just not hungry",
+                "Eating at work",
+                "Cooking for others",
+                "Not knowing what to eat",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_water",
+              "title": "Drinking enough water",
+              "sentence": "Water is easy to forget when you are not thirsty.",
+              "we_will_cover": [
+                "Why water is easy to miss now",
+                "Tying water to things you already do",
+                "Tracking your water with Coach Kaj",
+                "Fitting water into a busy day"
+              ],
+              "question": "What gets in the way of water?",
+              "answers": [
+                "I forget",
+                "I don't like plain water",
+                "I'm too busy",
+                "Trips to the bathroom",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_midlife",
+              "title": "Your body in midlife",
+              "sentence": "Your body is changing two ways at once: the medication, and midlife.",
+              "we_will_cover": [
+                "Shifts in sleep, mood and energy",
+                "Telling which change is which",
+                "Noticing your patterns with Coach Kaj",
+                "What to ask your doctor about hormones"
+              ],
+              "question": "What does midlife bring up most right now?",
+              "answers": [
+                "Sleep",
+                "Mood",
+                "Energy",
+                "My body changed the rules",
+                "Something else"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "making_new_habits",
+          "label": "Making new habits",
+          "topics": [
+            {
+              "id": "g1_habits",
+              "title": "The medication can't build your habits",
+              "sentence": "The medication quiets hunger, and your habits are the part that lasts.",
+              "we_will_cover": [
+                "Why one small habit beats a big plan",
+                "Pairing a habit with something you already do",
+                "Building new habits with Coach Kaj",
+                "What to do when a habit slips"
+              ],
+              "question": "Which habit would you like to build first?",
+              "answers": [
+                "Eating more protein",
+                "Drinking water",
+                "Moving most days",
+                "Better sleep",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_moving",
+              "title": "Moving your body, gently",
+              "sentence": "A walk after dinner counts, and so does stretching while the coffee brews.",
+              "we_will_cover": [
+                "Starting smaller than you think",
+                "Moving that fits your life, not a program",
+                "Noticing how you feel after",
+                "Getting moving again with Coach Kaj"
+              ],
+              "question": "What kind of moving sounds good right now?",
+              "answers": [
+                "Walking",
+                "Stretching",
+                "Getting stronger",
+                "Dancing or something fun",
+                "I'm not sure yet",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_getting_fit",
+              "title": "Getting fit, and staying fit",
+              "sentence": "You're ready to train. Let's make it count.",
+              "we_will_cover": [
+                "Keeping your muscle while your body changes",
+                "Tracking progress beyond the scale",
+                "Fueling workouts when your appetite is low",
+                "Staying consistent with Coach Kaj in your corner"
+              ],
+              "question": "What does fit look like for you right now?",
+              "answers": [
+                "Lifting heavier",
+                "Walking more",
+                "An exercise class",
+                "Building muscle",
+                "Getting back into it",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_food_noise",
+              "title": "When the food noise goes quiet",
+              "sentence": "The hunger quiets, but the reasons you reached for food are still real.",
+              "we_will_cover": [
+                "What food was doing for you",
+                "Evenings, when you still want something",
+                "New ways to find comfort, rest and reward",
+                "Texting Coach Kaj when cravings hit"
+              ],
+              "question": "When food noise was loud, what were you usually needing?",
+              "answers": [
+                "A break",
+                "Comfort",
+                "A reward",
+                "Company",
+                "Something else"
+              ]
+            },
+            {
+              "id": "g1_scale_one_voice",
+              "title": "The scale is one voice, not the judge",
+              "sentence": "The scale gives one number on one morning, and you decide how much it says.",
+              "we_will_cover": [
+                "What the scale cannot see",
+                "Signs of progress beyond the number",
+                "Talking through a hard weigh in with Coach Kaj",
+                "Choosing how often you weigh"
+              ],
+              "question": "How does the scale make you feel right now?",
+              "answers": [
+                "Motivated",
+                "Anxious",
+                "It depends on the day",
+                "I avoid it",
+                "Something else"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
