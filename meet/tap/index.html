@@ -16,11 +16,9 @@
 
      Every word she reads is RED and approved. The words below come from two places only:
        1. The guide data the Caerus server returns for her code (guides/guide_topics.json, approved Dec 20).
-          Screen 1 always shows the three approved choices the server returns (Barth, Dec 16 and Dec 21, 12:32 p.m.).
-          A choice whose guide has no data yet opens the "coming soon" screen; it opens its guide when the data is added.
+          A guide with no data is not returned, so Transformation and Ascent appear on Screen 1 when their data is added.
        2. The WORDS block in the script, copied from the approved screens (Dec 20, 9:02 and 9:41 p.m.)
           and, for the eating disorder end screen, from /join word for word.
-          The "coming soon" words are a RED draft (E13x, Dec 21), waiting on Barth's approval in the pull request.
      Change none of them here. A change is Barth's, and is made at the source.
 
      The page never learns her phone number. The server finds her from the code. -->
@@ -105,10 +103,6 @@ textarea.in{min-height:96px;resize:vertical}
     allSet: "You're all set, ",
     textSoon: "Coach Kaj will text you in a moment.",
     sendFailed: "That didn't go through. Please try again.",   // Barth, Dec 20, about 10:30 p.m. Eastern
-    // RED DRAFT, E13x, Dec 21, 2026. Written to Barth's brief; not yet approved. Do not ship before he approves.
-    comingSoon: "Coming soon",
-    comingSoonLine: "This guide is being built. Pick the first choice to start today, or text HI anytime.",
-    comingSoonBack: "Back",
     dot: " \u00b7 "
   };
 
@@ -118,7 +112,6 @@ textarea.in{min-height:96px;resize:vertical}
   var backBtn = document.getElementById("back");
 
   var guides = [];
-  var screen1 = [];      // E13x. All three approved choices, each { guide_id, choice, ready }.
   var pick = { guide: null, group: null, topic: null, answer: null, own: false };
   var firstName = "";
   var stack = [];        // screens she has passed, for the back arrow
@@ -168,26 +161,14 @@ textarea.in{min-height:96px;resize:vertical}
   window.addEventListener("popstate", function () { back(); });
 
   var SCREENS = {
-    // Screen 1. All three choices (E13x). A guide with data opens Screen 2; one without opens "coming soon".
+    // Screen 1. Only guides with data are returned, so only they are offered.
     guide: function (s) {
       s.appendChild(heading(WORDS.screen1));
       var o = el("div", "opts");
-      screen1.forEach(function (c) {
-        var g = c.ready ? guideById(c.guide_id) : null;
-        o.appendChild(choice(c.choice, function () {
-          if (g) { pick.guide = g; go("group"); } else { go("soon"); }
-        }));
+      guides.forEach(function (g) {
+        o.appendChild(choice(g.screen1_choice, function () { pick.guide = g; go("group"); }));
       });
       s.appendChild(o);
-    },
-    // E13x. RED DRAFT. A guide whose data is not added yet. "Back" returns to Screen 1.
-    soon: function (s) {
-      s.appendChild(heading(WORDS.comingSoon));
-      s.appendChild(el("p", "sentence", WORDS.comingSoonLine));
-      var b = el("button", "btn primary"); b.type = "button"; b.id = "soon-back";
-      b.appendChild(el("span", "t", WORDS.comingSoonBack));
-      b.addEventListener("click", function () { history.back(); });
-      s.appendChild(b);
     },
     // Screen 2. Her guide's groups.
     group: function (s) {
@@ -280,11 +261,6 @@ textarea.in{min-height:96px;resize:vertical}
     }
   };
 
-  function guideById(id) {
-    for (var i = 0; i < guides.length; i++) if (guides[i].id === id) return guides[i];
-    return null;
-  }
-
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   // "Something else": a box for her own words under the answers. The arrow moves her on.
@@ -336,9 +312,7 @@ textarea.in{min-height:96px;resize:vertical}
     .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
     .then(function (data) {
       guides = (data && data.guides) || [];
-      // E13x. The server sends all three Screen 1 choices. An older server sends only guides: offer those.
-      screen1 = (data && data.screen1) || guides.map(function (g) { return { guide_id: g.id, choice: g.screen1_choice, ready: true }; });
-      if (!guides.length || !screen1.length) { toSurvey(); return; }
+      if (!guides.length) { toSurvey(); return; }
       history.replaceState({ tap: 0 }, "");
       show("guide", false);
     })

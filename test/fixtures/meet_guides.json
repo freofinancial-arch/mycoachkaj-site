@@ -1,21 +1,4 @@
 {
-  "screen1": [
-    {
-      "guide_id": "guide_1",
-      "choice": "Brand new, or starting my GLP-1 again",
-      "ready": true
-    },
-    {
-      "guide_id": "guide_2",
-      "choice": "Taking my GLP-1 and building habits that last",
-      "ready": false
-    },
-    {
-      "guide_id": "guide_3",
-      "choice": "In maintenance, coming off, or life after GLP-1",
-      "ready": false
-    }
-  ],
   "guides": [
     {
       "id": "guide_1",

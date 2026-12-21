@@ -27,19 +27,6 @@ const W = {
   textSoon: 'Coach Kaj will text you in a moment.',
 };
 
-// E13x. Screen 1's three choices, approved by Barth Dec 16, about 2:58 p.m.
-const SCREEN_1 = [
-  'Brand new, or starting my GLP-1 again',
-  'Taking my GLP-1 and building habits that last',
-  'In maintenance, coming off, or life after GLP-1',
-];
-// E13x. RED DRAFT, Dec 21, 2026, written to Barth's brief. Waiting on his approval.
-const SOON = {
-  heading: 'Coming soon',
-  line: 'This guide is being built. Pick the first choice to start today, or text HI anytime.',
-  back: 'Back',
-};
-
 let server, base, browser;
 test.before(async () => {
   server = http.createServer((req, res) => {
@@ -106,65 +93,22 @@ test('the served guides are the approved data, without the Kaj only lines', () =
   assert.ok(!JSON.stringify(SERVED).includes('becoming'));
 });
 
-test('E13x: her link reaches Screen 1, and Screen 1 shows all three approved choices', async () => {
-  assert.deepStrictEqual(SERVED.screen1.map(c => c.choice), SCREEN_1);
+test('her link reaches Screen 1, and Screen 1 offers only guides with data', async () => {
   const { page } = await open();
   await screen(page, 'guide');
   assert.strictEqual(new URL(page.url()).pathname, '/meet/tap/');
   assert.strictEqual(await page.textContent('h1'), W.screen1);
-  assert.deepStrictEqual(await texts(page, '.btn .t'), SCREEN_1);
+  assert.deepStrictEqual(await texts(page, '.btn .t'), ['Brand new, or starting my GLP-1 again']);
   assert.ok(await page.isVisible('#back'));
   await page.close();
 });
 
-test('E13x: the first choice opens Momentum\'s Screen 2', async () => {
-  const { page } = await open();
-  await screen(page, 'guide');
-  await tapExact(page, SCREEN_1[0]);
-  await screen(page, 'group');
-  assert.strictEqual(await page.textContent('h1'), APPROVED.screen2_question);
-  await page.close();
-});
-
-for (const i of [1, 2]) {
-  test(`E13x: choice ${i + 1} opens "coming soon", word for word, and its plum Back returns to Screen 1, posting nothing`, async () => {
-    const { page, posts } = await open();
-    await screen(page, 'guide');
-    await tapExact(page, SCREEN_1[i]);
-    await screen(page, 'soon');
-    assert.strictEqual(await page.textContent('h1'), SOON.heading);
-    assert.strictEqual(await page.textContent('[data-screen="soon"] .sentence'), SOON.line);
-    assert.deepStrictEqual(await texts(page, '[data-screen="soon"] .btn .t'), [SOON.back]);
-    assert.ok(await page.$eval('#soon-back', b => b.classList.contains('primary')), 'Back is not the plum button');
-    await page.mouse.move(0, 0);   // off the button, so :hover does not deepen it
-    assert.strictEqual(await page.$eval('#soon-back', b => getComputedStyle(b).backgroundColor), 'rgb(134, 88, 122)');
-    await page.click('#soon-back');
-    await screen(page, 'guide');
-    assert.deepStrictEqual(await texts(page, '.btn .t'), SCREEN_1);
-    await tapExact(page, SCREEN_1[0]);
-    await screen(page, 'group');
-    assert.strictEqual(posts.length, 0);
-    await page.close();
-  });
-}
-
-test('E13x: a guide opens instead of "coming soon" when the server marks it ready, with no code change', async () => {
+test('a second guide appears when the server returns its data, with no code change', async () => {
   const extra = JSON.parse(JSON.stringify(SERVED.guides[0]));
-  extra.id = 'guide_2'; extra.screen1_choice = SCREEN_1[1]; extra.name = 'Transformation';
-  const screen1 = SERVED.screen1.map(c => ({ ...c, ready: c.guide_id !== 'guide_3' }));
-  const { page } = await open({ guides: { screen1, guides: [SERVED.guides[0], extra] } });
+  extra.id = 'guide_2'; extra.screen1_choice = 'Taking my GLP-1 and building habits that last';
+  const { page } = await open({ guides: { guides: [SERVED.guides[0], extra] } });
   await screen(page, 'guide');
-  assert.deepStrictEqual(await texts(page, '.btn .t'), SCREEN_1);
-  await tapExact(page, SCREEN_1[1]);
-  await screen(page, 'group');
-  assert.ok((await page.textContent('.crumb')).startsWith('Transformation'));
-  await page.close();
-});
-
-test('E13x: a server that sends no Screen 1 list still offers the guides it sends', async () => {
-  const { page } = await open({ guides: { guides: SERVED.guides } });
-  await screen(page, 'guide');
-  assert.deepStrictEqual(await texts(page, '.btn .t'), [SCREEN_1[0]]);
+  assert.deepStrictEqual(await texts(page, '.btn .t'), ['Brand new, or starting my GLP-1 again', 'Taking my GLP-1 and building habits that last']);
   await page.close();
 });
 
