@@ -120,6 +120,28 @@ test('plain /meet is untouched, and an unknown code goes to the survey', async (
   await page.close();
 });
 
+test('an old or wrong personal code under /meet/ opens plain /meet, so she can still start', async () => {
+  // A code the server no longer knows: the tap page sends her to plain /meet.
+  const old = await open({ getStatus: 404, link: '/meet/zz22zz' });
+  await old.page.waitForURL(/\/join\/\?via=meet$/);
+  assert.strictEqual(old.posts.length, 0);
+  await old.page.close();
+  // A link with the code mangled, cut short or too long, or a deeper path.
+  for (const link of ['/meet/k7-rq2', '/meet/k7', '/meet/k7rq2mk7rq2mk7', '/meet/k7rq2m/extra', '/meet/k7rq2m.']) {
+    const { page } = await open({ link });
+    await page.waitForURL(/\/join\/\?via=meet$/);
+    await page.close();
+  }
+});
+
+test('any other missing page goes to the home page', async () => {
+  for (const link of ['/nope', '/meetx', '/join/old']) {
+    const { page } = await open({ link });
+    await page.waitForURL(u => new URL(u).pathname === '/');
+    await page.close();
+  }
+});
+
 test('every screen string matches, Screens 1 to 5, for every group and topic', async () => {
   const { page } = await open();
   await screen(page, 'guide');
