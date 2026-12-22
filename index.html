@@ -27,7 +27,7 @@
 </head>
 <body>
 <style>
-/* Layout (Oct 29, Barth): stacked, not a slider. The welcome comes first; Elena, Simone and Claire follow one after another as she scrolls, then the offer. A reader scrolling with her thumb missed the old sideways slider. */
+/* Layout (Oct 29, Barth): stacked, not a slider. The welcome comes first; Elena, Simone and Claire follow one after another as she scrolls, then Text HI. A reader scrolling with her thumb missed the old sideways slider. */
 :root{
   --plum:#86587A;
   --plum-deep:#5E3350;
@@ -169,15 +169,6 @@ header{padding-block:18px 12px;display:flex;flex-direction:column;align-items:fl
 .close p.lead span{display:block}
 .close p.lead span+span{margin-top:.35em;color:var(--blush)}
 .close p.sub{max-width:46ch;margin:0 auto 28px;color:var(--cream-soft)}
-.soon{display:block;margin-top:12px;font-size:14px;color:var(--blush)}
-.pricebox{margin:8px auto 36px;padding-bottom:30px;border-bottom:1px solid rgba(251,246,243,.18);max-width:320px}
-.big{font-family:var(--display);font-size:56px;line-height:1;margin:0;color:var(--cream)}
-.big span{font-family:var(--body);font-size:16px;margin-left:8px;color:var(--cream-soft)}
-.std{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blush);margin:10px 0 0}
-.insider-h{font-family:var(--display);font-size:clamp(24px, 4vw, 30px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
-.invite-note{margin:0 0 6px;font-size:16px;font-style:italic;color:var(--cream-soft)}
-.insider{color:var(--cream-soft);margin:0 auto 24px;max-width:40ch}
-.big.ins{color:var(--blush);font-size:64px;margin-top:6px}
 .gap{height:26px}
 
 footer{background:var(--plum-deep);margin-left:calc(-1 * var(--gutter-l));margin-right:calc(-1 * var(--gutter-r));
@@ -202,26 +193,9 @@ footer p{margin:0}
 .tdots i:nth-child(2){animation-delay:.18s}.tdots i:nth-child(3){animation-delay:.36s}
 @keyframes blink{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 
-/* ---------- Pinned join bar, phones only ---------- */
-.joinbar{display:none}
-@media (max-width:859px){
-  .joinbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gutter-l);
-    background:rgba(94,51,80,.94);box-shadow:0 -6px 20px rgba(20,5,15,.3);transform:translateY(110%);transition:transform .3s ease}
-  .joinbar.show{transform:none}
-  .joinbar .btn{display:block;width:100%;text-align:center;padding:14px 20px;font-size:18px}
-}
-
-/* ---------- Offer (Oct 25): Insider first, standard price small ---------- */
-.close .offer{margin-top:40px;padding-top:36px;border-top:1px solid rgba(251,246,243,.18);display:flex;flex-direction:column;align-items:center}
-.close .insider-h{font-size:clamp(30px,6.4vw,42px);line-height:1.12;margin:0 0 10px;max-width:16ch}
-.close .big.ins{font-size:clamp(76px,20vw,104px);margin:14px 0 2px}
-.close .big.ins span{font-size:18px}
-.close .offer .btn{margin-top:26px}
-.std-note{margin:20px 0 0;font-size:19px;color:var(--cream)}
-.std-note b{font-family:var(--display);font-weight:400;font-size:24px;margin:0 2px}
-/* FAQ (Oct 26): two layers. Why it works first, then the basics. Sits below the offer so the button stays close. */
-/* Option C (Oct 28): three short lines under the offer button, and a closing button after the FAQ. */
-.assure{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left;font-size:16px;line-height:1.45;color:var(--cream)}
+/* FAQ (Oct 26): two layers. Why it works first, then the basics. */
+/* Three short promises, and a closing button after the FAQ. */
+.assure{list-style:none;margin:28px auto 0;padding:0;width:max-content;max-width:100%;display:flex;flex-direction:column;gap:6px;text-align:left;font-size:16px;line-height:1.45;color:var(--cream)}
 .assure li{position:relative;padding-left:26px}
 .assure li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--blush);font-weight:600}
 .faq-end{margin-top:40px;text-align:center}
@@ -243,14 +217,33 @@ footer p{margin:0}
 @media (min-width:1200px){.hero .copy{max-width:none}.hero .line1,.hero .line2{white-space:nowrap}.hero .shade{background:linear-gradient(90deg,rgba(60,25,50,.8) 0%,rgba(60,25,50,.5) 42%,rgba(60,25,50,0) 66%)}}
 .btn .go{display:inline-block;margin-left:6px;transition:transform .2s ease}
 .btn:hover .go{transform:translateY(3px)}
-@media (prefers-reduced-motion:reduce){.joinbar{transition:none}}
 
-/* Text HI (Barth, Nov 18): a visible home page section below the offer. The carrier checks for this call to action and its notice. */
+/* Text HI is the only front door (Barth, Dec 21 and 22): every start button opens her messages with HI typed in.
+   The number shows beside each button for women on a computer, and the consent notice sits with each button. */
+.tel{display:block;font-size:18px;font-weight:600;color:var(--cream);text-decoration:none}
+.fineprint{margin:0;font-size:12px;line-height:1.45;color:var(--cream)}
+.fineprint a{color:var(--cream)}
+.see{color:var(--blush);font-weight:600;font-size:16px;text-underline-offset:4px;padding:6px 0}
+.hero .cta-wrap{align-self:stretch;max-width:560px}
+.hero .fineprint{text-align:center;text-shadow:0 1px 6px rgba(30,10,25,.7)}
+@media (max-width:859px){
+  .hero{height:max(calc(100svh - 80px), 700px)}
+  .hero .line1{top:28px}
+  .hero .foot{gap:10px;bottom:14px}
+  .hero .shade{background:linear-gradient(180deg,rgba(60,25,50,.62) 0%,rgba(60,25,50,0) 28%,rgba(60,25,50,0) 38%,rgba(60,25,50,.9) 66%,rgba(60,25,50,.96) 100%)}
+}
+@media (min-width:860px){.hero .cta-wrap{align-items:flex-start}.hero .fineprint{text-align:left}.hero .copy{gap:32px}.hero .foot{gap:20px}}
+.faq-end .tel{margin:14px 0 10px}
+.faq-end .fineprint{max-width:440px;margin:0 auto}
+
+/* Text HI (Barth, Nov 18): a visible home page section. The carrier checks for this call to action and its notice. */
 .texthi{padding-block:48px 56px;text-align:center;border-top:1px solid rgba(251,246,243,.18)}
 .texthi .card{max-width:440px;margin:0 auto;background:var(--rose);color:var(--ink);border-radius:20px;padding:30px 24px}
 .texthi .q{margin:0;font-size:18px;color:var(--plum-deep)}
 .texthi .kw{font-family:var(--display);font-size:clamp(46px,12vw,64px);line-height:1.05;margin:8px 0 4px;color:var(--ink)}
 .texthi .num{display:inline-block;font-size:22px;font-weight:600;color:var(--plum-deep);text-decoration:none;margin-bottom:16px}
+.texthi .how{margin:0 0 16px;font-size:17px;color:var(--plum-deep)}
+.texthi .num{margin-bottom:6px}
 .texthi .btn{display:block;background:var(--plum);color:var(--cream);margin:0 auto 18px;max-width:280px}
 .texthi .btn:hover{background:var(--plum-shade)}
 .texthi .fine{margin:0;font-size:13px;line-height:1.5;color:var(--plum-deep)}
@@ -273,7 +266,12 @@ footer p{margin:0}
     <div class="foot">
       <p class="line2">Kaj helps you make it last.</p>
       <p class="what"><span>AI coach by text</span><span>No app</span><span>No food tracking</span></p>
-      <div class="cta-wrap"><a class="btn btn-lg" href="#slide-1">Meet Kaj <span class="go" aria-hidden="true">&#8595;</span></a></div>
+      <div class="cta-wrap">
+        <a class="btn btn-lg" href="sms:+13083290901?&amp;body=HI">Text HI to meet Kaj</a>
+        <a class="tel" href="sms:+13083290901?&amp;body=HI">(308) 329 0901</a>
+        <p class="fineprint">By texting HI to (308) 329 0901, you agree to receive coaching and promotional texts from My Coach Kaj. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. <a href="texting-terms.html">Texting Terms</a> | <a href="privacy.html">Privacy Policy</a></p>
+        <a class="see" href="#slide-1">See how Kaj talks <span class="go" aria-hidden="true">&#8595;</span></a>
+      </div>
     </div>
   </div>
 </article>
@@ -369,27 +367,22 @@ footer p{margin:0}
 <div class="wrap">
   <section class="texthi" id="text-hi" aria-labelledby="texthi-h">
     <div class="card">
-      <p class="q" id="texthi-h">Want to meet Kaj first?</p>
-      <p class="kw">text &ldquo;Hi&rdquo;</p>
-      <a class="num" href="sms:+13083290901?&amp;body=HI">(308) 329 0901</a>
-      <a class="btn" href="sms:+13083290901?&amp;body=HI">Text &ldquo;Hi&rdquo; now</a>
+      <p class="q" id="texthi-h">Your first coaching session is free.</p>
+      <p class="kw">Text HI</p>
+      <a class="num" href="sms:+13083290901?&amp;body=HI">to (308) 329 0901</a>
+      <p class="how">Pick a topic. Kaj starts right away.</p>
+      <a class="btn" href="sms:+13083290901?&amp;body=HI">Text HI to meet Kaj</a>
       <p class="fine">By texting HI to (308) 329 0901, you agree to receive coaching and promotional texts from My Coach Kaj. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. <a href="texting-terms.html">Texting Terms</a> | <a href="privacy.html">Privacy Policy</a></p>
     </div>
   </section>
 
-  <section class="close" id="offer">
+  <section class="close" id="promise">
     <p class="lead"><span>Kaj gets to know who you are.</span> <span>You discover who you are becoming.</span></p>
-    <div class="offer">
-      <p class="insider-h">Now is the time to become an Insider.</p>
-      <p class="invite-note">Join early, and your $27 a month stays $27 for as long as you stay.</p>
-      <p class="big ins">$27<span>a month</span></p>
-      <a class="btn btn-lg" href="join/" data-join>Become an Insider</a>
-      <ul class="assure">
-        <li>Your texts stay private.</li>
-        <li>Cancel anytime.</li>
-        <li>Full refund within your first 30 days.</li>
-      </ul>
-    </div>
+    <ul class="assure">
+      <li>Your texts stay private.</li>
+      <li>No card needed.</li>
+      <li>Reply STOP anytime.</li>
+    </ul>
   </section>
 
 
@@ -416,7 +409,7 @@ footer p{margin:0}
     </details>
     <details>
       <summary>How does Kaj get to know me?</summary>
-      <p>It starts with what you share when you join. After that, every text teaches Kaj a little more: your words, your rhythms, what actually helps on a hard day. You never have to tell your story twice.</p>
+      <p>It starts with the first topic you pick. After that, every text teaches Kaj a little more. You never have to tell your story twice.</p>
     </details>
     <details>
       <summary>How is this different from a diet program?</summary>
@@ -438,7 +431,7 @@ footer p{margin:0}
     </details>
     <details>
       <summary>What does it cost?</summary>
-      <p>$27 a month. You keep that price for as long as your coaching continues.</p>
+      <p>Your first session is free. If you want to keep going, you see the price before you pay.</p>
     </details>
     <details>
       <summary>Is there a guarantee?</summary>
@@ -462,7 +455,9 @@ footer p{margin:0}
     </details>
     <div class="faq-end">
       <p class="ready">Ready when you are.</p>
-      <a class="btn btn-lg" href="join/" data-join>Become an Insider</a>
+      <a class="btn btn-lg" href="sms:+13083290901?&amp;body=HI">Text HI to meet Kaj</a>
+      <a class="tel" href="sms:+13083290901?&amp;body=HI">(308) 329 0901</a>
+      <p class="fineprint">By texting HI to (308) 329 0901, you agree to receive coaching and promotional texts from My Coach Kaj. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. <a href="texting-terms.html">Texting Terms</a> | <a href="privacy.html">Privacy Policy</a></p>
     </div>
   </section>
 </div>
@@ -544,29 +539,6 @@ footer p{margin:0}
     [1,2,3].forEach(function(n){ var sl=document.getElementById('slide-'+n); if(sl) io.observe(sl); });
   })();
 
-  // Survey links carry the ad tag from the visit, so each ad is measured to the finish.
-  (function(){ try{ var m=/[?&]ad=([a-z0-9_-]{1,32})/i.exec(location.search); if(!m) return;
-    [].forEach.call(document.querySelectorAll('[data-join]'),function(a){ a.href='join/?ad='+encodeURIComponent(m[1].toLowerCase()); }); }catch(e){} })();
-
-  // Pinned join bar: shows after the welcome, hides at the offer and footer.
-  (function(){
-    var bar=document.getElementById('joinbar'); if(!bar) return;
-    var link=bar.querySelector('a'); var atEnd=false;
-    var hero=document.querySelector('.slide.hero');
-    function update(){
-      var pastHero=hero && window.scrollY > hero.offsetHeight*0.6;
-      var on=pastHero && !atEnd;
-      bar.classList.toggle('show',on); bar.setAttribute('aria-hidden',on?'false':'true'); link.tabIndex=on?0:-1;
-    }
-    if('IntersectionObserver' in window){
-      var seen=new Set();
-      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); atEnd=seen.size>0; update(); });
-      var ob=document.querySelector('#offer .btn'); if(ob) io.observe(ob);
-      var f=document.querySelector('footer'); if(f) io.observe(f);
-    }
-    window.addEventListener('scroll',update,{passive:true});
-    update();
-  })();
 })();
 </script>
 
