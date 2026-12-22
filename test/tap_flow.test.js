@@ -14,7 +14,8 @@ const ROOT = path.join(__dirname, '..');
 const SERVED = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/meet_guides.json'), 'utf8'));
 const APPROVED = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/momentum_topics_approved_dec20_2026.json'), 'utf8')).guide;
 const TRANSFORMATION = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/transformation_topics_approved_dec20_2026.json'), 'utf8')).guide;
-const GUIDES = [APPROVED, TRANSFORMATION];   // E14x. In Screen 1's order.
+const ASCENT = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/ascent_topics_approved_dec21_2026.json'), 'utf8')).guide;
+const GUIDES = [APPROVED, TRANSFORMATION, ASCENT];   // E14x, E15x. In Screen 1's order.
 const ENDPOINT = 'https://caerus-production.up.railway.app';
 const CODE = 'k7rq2m';
 
@@ -99,22 +100,20 @@ test('the served guides are the approved data, without the Kaj only lines', () =
   assert.ok(!JSON.stringify(SERVED).includes('becoming'));
 });
 
-test('her link reaches Screen 1, and Screen 1 offers only guides with data', async () => {
+test('her link reaches Screen 1, and Screen 1 offers all three guides', async () => {
   const { page } = await open();
   await screen(page, 'guide');
   assert.strictEqual(new URL(page.url()).pathname, '/meet/tap/');
   assert.strictEqual(await page.textContent('h1'), W.screen1);
-  assert.deepStrictEqual(await texts(page, '.btn .t'), ['Brand new, or starting my GLP-1 again', 'Taking my GLP-1 and building habits that last']);
+  assert.deepStrictEqual(await texts(page, '.btn .t'), ['Brand new, or starting my GLP-1 again', 'Taking my GLP-1 and building habits that last', 'In maintenance, coming off, or life after GLP-1']);
   assert.ok(await page.isVisible('#back'));
   await page.close();
 });
 
-test('a third guide appears when the server returns its data, with no code change', async () => {
-  const extra = JSON.parse(JSON.stringify(SERVED.guides[0]));
-  extra.id = 'guide_3'; extra.screen1_choice = 'In maintenance, coming off, or life after GLP-1';
-  const { page } = await open({ guides: { guides: [...SERVED.guides, extra] } });
+test('Screen 1 offers only the guides the server returns', async () => {
+  const { page } = await open({ guides: { guides: SERVED.guides.slice(0, 2) } });
   await screen(page, 'guide');
-  assert.deepStrictEqual(await texts(page, '.btn .t'), ['Brand new, or starting my GLP-1 again', 'Taking my GLP-1 and building habits that last', 'In maintenance, coming off, or life after GLP-1']);
+  assert.deepStrictEqual(await texts(page, '.btn .t'), ['Brand new, or starting my GLP-1 again', 'Taking my GLP-1 and building habits that last']);
   await page.close();
 });
 
@@ -202,6 +201,39 @@ test('E14x: Transformation opens its own Screen 2, and her pick is sent with its
   await screen(page, 'done');
   assert.deepStrictEqual(posts.map(p => p.body), [{ first_name: 'Barth', guide_id: 'guide_2', topic_id: 'g2_strength', answer: 'Keeping my balance', own: false }]);
   await page.close();
+});
+
+// E15x. The path in Barth's phone check, typed out from his rulings of Dec 21.
+test('E15x: Ascent opens its own Screen 2, and her pick is sent with its topic id', async () => {
+  const { page, posts } = await open();
+  await screen(page, 'guide');
+  await tapExact(page, 'In maintenance, coming off, or life after GLP-1');
+  await screen(page, 'group');
+  assert.match(await page.textContent('.crumb'), /^Ascent /);
+  assert.strictEqual(await page.textContent('h1'), 'Where do you want to start?');
+  assert.deepStrictEqual(await texts(page, '.btn .t'), ['Keeping what you built', 'Coming off your GLP-1', 'Life after']);
+  await tapExact(page, 'Life after'); await screen(page, 'topics');
+  await tapExact(page, 'Setting your next goal'); await screen(page, 'topic');
+  await tapExact(page, 'Start this topic'); await screen(page, 'question');
+  await tapExact(page, 'Travel and fun'); await screen(page, 'name');
+  await page.fill('#first', 'Barth');
+  await tapExact(page, 'No.');
+  await screen(page, 'done');
+  assert.deepStrictEqual(posts.map(p => p.body), [{ first_name: 'Barth', guide_id: 'guide_3', topic_id: 'g3_next_goal', answer: 'Travel and fun', own: false }]);
+  await page.close();
+});
+
+test('E15x: Your body in midlife shows the guide she came from', async () => {
+  for (const guide of GUIDES) {
+    const { page } = await open();
+    const group = guide.groups.find(g => g.topics.some(t => t.id === 'g1_midlife'));
+    await screen(page, 'guide');
+    await tapExact(page, guide.screen1_choice); await screen(page, 'group');
+    await tapExact(page, group.label); await screen(page, 'topics');
+    await tapExact(page, 'Your body in midlife'); await screen(page, 'topic');
+    assert.strictEqual(await page.textContent('.crumb'), `${guide.name} \u00b7 ${group.label}`);
+    await page.close();
+  }
 });
 
 async function toWaterQuestion(page) {
