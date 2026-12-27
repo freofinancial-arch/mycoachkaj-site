@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Coach Kaj</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FAEFF2">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap">
+<!-- E22x, the short survey after she pays the $9 (Barth, Dec 25 and Dec 27, 2026). Kaj texts her mycoachkaj.com/survey/ plus her
+     private code; 404.html sends that here as ?c=<code>. No code, or a code the server does not know, goes to the home page.
+
+     Every question, choice and error line is copied from /join (survey_v1_2026-10-25, approved). The 15 questions are Barth's list.
+     New words, RED: the choice NOT_NOW and the last screen DONE, in the script below.
+
+     The page never learns her name, number or email. Nothing is saved until she finishes. -->
+<style>
+/* Layout: one question per screen in a narrow phone column. Sticky top bar holds back, progress, and the brand mark. Sticky bottom bar holds Continue. Single look: the site's plum, by choice, in every theme. */
+:root{
+  --plum:#86587A;
+  --plum-deep:#5E3350;
+  --plum-shade:#77496B;
+  --cream:#FBF6F3;
+  --cream-soft:#EBDDE5;
+  --blush:#F2C6CF;
+  --blush-hi:#F7D4DB;
+  --ink:#4A2340;
+  --line:rgba(251,246,243,.32);
+  --tint:rgba(251,246,243,.07);
+  --err:#FFE1A8;
+  --display:"Gloock","Iowan Old Style",Georgia,serif;
+  --body:"Figtree",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px));
+  --gr:max(16px, env(safe-area-inset-right, 0px));
+  --page:#86587A;
+  --page-clear:rgba(134,88,122,0);
+  --field:#FBF6F3;
+  --field-ink:#4A2340;
+  --field-line:transparent;
+  --panel:rgba(94,51,80,.45);
+  color-scheme:dark;
+}
+/* Question screens: the site's colors flipped. Soft blush ground, deep plum text. Welcome screens keep the plum. */
+html.light{
+  --page:#FAEFF2;
+  --page-clear:rgba(250,239,242,0);
+  --cream:#4A2340;
+  --cream-soft:#6A4A60;
+  --blush:#86587A;
+  --blush-hi:#77496B;
+  --ink:#FBF6F3;
+  --line:rgba(74,35,64,.2);
+  --tint:#FFFFFF;
+  --err:#A3304F;
+  --field:#FFFFFF;
+  --field-line:rgba(74,35,64,.22);
+  --panel:#FFFFFF;
+  color-scheme:light;
+}
+html.light .opt{box-shadow:0 1px 2px rgba(74,35,64,.06)}
+html.light .mark span{color:#86587A}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--page);height:100%;transition:background .3s ease}
+body{margin:0;min-height:100%;background:var(--page);transition:background .3s ease,color .3s ease;color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--page)}
+.app{min-height:100%;display:flex;flex-direction:column}
+.col{width:100%;max-width:540px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+
+/* Top bar */
+.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--page)}
+.top .col{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding-block:10px 8px}
+.mark{font-family:var(--display);font-size:22px;text-align:center;line-height:1.1;white-space:nowrap;min-width:0}
+.mark span{color:var(--blush)}
+.mark .kye{font-family:var(--body);font-weight:600;font-size:18px;color:var(--cream)}
+.top .mark{grid-column:2;justify-self:center}
+a.mark{color:var(--cream);text-decoration:none}
+.next-h{font-family:var(--display);font-weight:400;font-size:22px;margin:8px 0 0;color:var(--cream)}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:n}
+.steps li{display:flex;gap:12px;align-items:flex-start;color:var(--cream-soft);counter-increment:n}
+.steps li::before{content:counter(n);flex:0 0 28px;height:28px;border-radius:50%;background:var(--blush);color:var(--ink);font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;margin-top:-1px}
+.steps b{color:var(--cream);font-weight:600}
+.homebtn{margin-top:8px}
+input.in:disabled{opacity:.45}
+.unknown{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--cream-soft);cursor:pointer;margin-top:2px}
+.unknown input{width:20px;height:20px;margin:0;accent-color:var(--blush)}
+/* Nov 12 survey walk: back arrow too small to tap. Larger circle with a light fill so it reads as a button. */
+.iconbtn{width:52px;height:52px;border:0;border-radius:50%;background:var(--tint);color:var(--cream);font-size:32px;line-height:1;padding:0 0 5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.iconbtn:hover{background:var(--tint)}
+.iconbtn[hidden]{display:none!important}
+.bar{grid-column:1/-1;height:4px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:2px}
+.bar i{display:block;height:100%;width:0;background:var(--blush);border-radius:999px;transition:width .35s ease}
+
+/* Step */
+main{flex:1}
+.step{padding-block:16px 20px;display:flex;flex-direction:column;gap:16px}
+.step.enter{animation:rise .32s ease both}
+@keyframes rise{from{opacity:.0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blush);font-weight:500;margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(27px,7.4vw,34px);line-height:1.15;margin:0;text-wrap:balance;outline:none}
+.hint{margin:-6px 0 0;color:var(--cream-soft);font-size:16px}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--cream-soft)}
+.list li{display:flex;gap:10px;align-items:baseline}
+.list li::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--blush);transform:translateY(-2px)}
+
+/* Choices */
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--cream);background:var(--tint);
+  border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;min-height:54px;transition:background .15s ease,border-color .15s ease,transform .1s ease}
+.opt:hover{border-color:var(--cream-soft)}
+.opt:active{transform:scale(.99)}
+.opt[aria-checked="true"],.opt[aria-pressed="true"]{background:var(--blush);border-color:var(--blush);color:var(--ink)}
+.tick{flex:0 0 22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
+.opt[aria-pressed="true"] .tick{background:var(--ink);border-color:var(--ink);color:var(--blush)}
+.opt[aria-pressed="true"] .tick::before{content:"\2713"}
+.opt.dim{opacity:.45}
+.opts.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:8px}
+.opts.two .opt{font-size:15px;line-height:1.25;padding:10px 12px;min-height:58px;border-radius:14px;gap:9px}
+.opts.two .tick{flex-basis:18px;height:18px;border-radius:6px;font-size:12px}
+.other{margin-top:-4px}
+
+
+/* Fields */
+label.fl{display:block;font-size:15px;font-weight:500;color:var(--cream-soft);margin-bottom:6px}
+.field{display:flex;flex-direction:column;gap:6px}
+input.in,select.in,textarea.in{width:100%;font:inherit;font-size:18px;color:var(--field-ink);background:var(--field);border:2px solid var(--field-line);border-radius:14px;padding:14px 16px;outline:none}
+textarea.in{min-height:140px;resize:vertical;line-height:1.45;font-size:17px}
+input.in:focus,select.in:focus,textarea.in:focus{border-color:var(--blush);box-shadow:0 0 0 3px rgba(242,198,207,.35)}
+select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--field-ink) 50%),linear-gradient(135deg,var(--field-ink) 50%,transparent 50%);
+  background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.unit{display:flex;align-items:center;gap:10px}.unit .in{max-width:160px}.unit span{color:var(--cream-soft)}
+.err{color:var(--err);font-size:15px;margin:0;min-height:0}
+.err:empty{display:none}
+
+/* Buttons */
+.dock{position:sticky;bottom:0;z-index:4;background:linear-gradient(180deg,var(--page-clear),var(--page) 28%)}
+.dock .col{padding-block:18px calc(14px + env(safe-area-inset-bottom, 0px))}
+.btn{display:block;width:100%;text-align:center;background:var(--blush);color:var(--ink);font:inherit;font-weight:600;font-size:18px;padding:16px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:background .15s ease,transform .1s ease}
+.btn:hover{background:var(--blush-hi)}
+.btn:active{transform:scale(.99)}
+.btn.ghost{background:transparent;color:var(--cream);border:1.5px solid var(--cream-soft)}
+.btn.ghost:hover{background:var(--tint)}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+/* Nov 12 survey walk: each screen moves focus to its heading for screen readers. Keep that focus, but draw no box on the heading. Buttons and fields keep their outline. */
+#stage h1[tabindex="-1"]:focus,#stage h1[tabindex="-1"]:focus-visible{outline:none}
+.small{font-size:14px;color:var(--cream-soft);text-align:center;margin:10px 0 0}
+
+/* End screens */
+.prose{display:flex;flex-direction:column;gap:14px;color:var(--cream-soft)}
+.prose p{margin:0}
+.prose .phone{font-family:var(--display);font-size:24px;color:var(--cream);letter-spacing:.01em}
+.big{font-family:var(--display);font-size:56px;line-height:1;color:var(--blush);margin:4px 0 0}
+.big span{font-family:var(--body);font-size:16px;color:var(--cream-soft);margin-left:4px}
+
+
+@media (prefers-reduced-motion:reduce){.step.enter{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="col">
+      <button class="iconbtn" id="back" type="button" aria-label="Back" hidden>&#8592;</button>
+      <a class="mark" id="home" href="/" aria-label="My Coach Kaj home">My Coach <span>Kaj</span> <small class="kye">(Kye)</small></a>
+      <span></span>
+    </div>
+    <div class="col"><div class="bar" aria-hidden="true"><i id="prog"></i></div></div>
+  </div>
+  <main><div class="col" id="stage" aria-live="polite"></div></main>
+  <div class="dock" id="dock"><div class="col" id="dockin"></div></div>
+</div>
+<script src="/config.js"></script>
+<script>
+(function(){
+"use strict";
+document.documentElement.classList.add("light");
+
+/* RED, new words. Drafts until Barth approves them. */
+var NOT_NOW = "I'm not taking it right now";
+var DONE = { title:"You're all set.", lines:["Now Kaj has your whole picture.","Go back to your texts and pick up where you left off."] };
+var SEND_FAILED = "Something went wrong, and your answers did not send. Please try again.";   // approved, from /join
+
+var VERSION = "survey_short_v1_2026-12-27";
+var ENDPOINT = (window.KAJ_SITE && window.KAJ_SITE.endpoint) || "https://caerus-production.up.railway.app";
+var code = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
+function goHome(){ location.replace("/"); }
+
+/* ===== Choices, from /join. Keys never change. ===== */
+var C = {
+  age:[["under_18","Under 18"],["18_39","18 to 39"],["40_49","40 to 49"],["50_59","50 to 59"],["60_69","60 to 69"],["70_plus","70 or older"]],
+  tz:[["eastern","Eastern"],["central","Central"],["mountain","Mountain"],["arizona","Arizona"],["pacific","Pacific"],["alaska","Alaska"],["hawaii","Hawaii"]],
+  months:(function(){var a=[["lt_1m","Less than a month"]];for(var i=1;i<=11;i++)a.push(["m"+i,i+(i===1?" month":" months")]);a.push(["y1","1 year"],["gt_1y","More than 1 year"],["gt_2y","More than 2 years"]);return a;})(),
+  med:[["wegovy","Wegovy"],["zepbound","Zepbound"],["ozempic","Ozempic"],["mounjaro","Mounjaro"],["compounded","A compounded version"],["pill","A pill"],["other","Other"],["not_sure","Not sure"]],
+  day:[["mon","Monday"],["tue","Tuesday"],["wed","Wednesday"],["thu","Thursday"],["fri","Friday"],["sat","Saturday"],["sun","Sunday"],["varies","It changes week to week"]],
+  side:[["nausea","Nausea"],["tiredness","Tiredness"],["stomach","Stomach trouble"],["low_appetite","Little or no appetite"],["heartburn","Heartburn"],["headaches","Headaches"],["hair_thinning","Hair thinning"],["none","None of these"]],
+  struggle:[["regain_fear","Fear the weight comes back"],["guilt_voice","The old guilt voice around food"],["mirror","Getting used to the woman in the mirror"],["side_effect_days","Getting through side effect days"],["eating_enough","Eating enough when I'm not hungry"],["habits","Building habits that actually stick"],["strength","Getting stronger and more active"],["social","Eating out and social plans"],["alone","Feeling alone in this"],["other","Something else"]],
+  noise:[["rarely","Rarely"],["some_days","Some days"],["most_days","Most days"],["almost_always","Almost all the time"]],
+  trigger:[["sight_smell","Seeing or smelling food"],["stress","Stress or big feelings"],["tired","Being tired"],["boredom","Boredom"],["others_eating","Being around others eating"],["time_of_day","Certain times of day"],["nothing","Nothing much"]],
+  win:[["energy","More energy"],["sleep","Better sleep"],["strong","Feeling strong in my body"],["muscle","Keeping my muscle"],["confidence","Confidence in how I look"],["calm_food","Calm around food"],["keep_up","Keeping up with the people I love"],["myself","Feeling like myself again"]],
+  help:[["kind_word","A kind word first"],["straight","A straight answer, no fluff"],["small_step","A small next step I can take now"],["why","A reminder of why I started"],["vent","Room to vent before any advice"]],
+  checkin:[["early_morning","Early morning, 6 to 8 a.m."],["morning","Morning, 8 to 11 a.m."],["midday","Midday, 11 a.m. to 2 p.m."],["afternoon","Afternoon, 2 to 5 p.m."],["evening","Evening, 5 to 8 p.m."]],
+  heard:[["instagram","Instagram"],["facebook","Facebook"],["tiktok","TikTok"],["google","Google search"],["other","Something else"],["referral","Someone referred me"]]
+};
+C.months.push(["not_now", NOT_NOW]);
+
+var A = {};          // her answers. They live only in this page until she finishes.
+var STEPS = [
+  {id:"medication", part:"Where you are", kind:"single", other:{k:"other", key:"medication_other", label:"Which one?"}, q:"Which medication?", key:"medication", opts:C.med},
+  {id:"duration", part:"Where you are", kind:"select", key:"duration", q:"How long have you been taking it?", opts:C.months},
+  {id:"shot_day", part:"Where you are", kind:"single", q:"Which day do you usually take your shot?", key:"shot_day", opts:C.day,
+    show:function(){ return A.medication !== "pill" && A.duration !== "not_now"; }},
+  {id:"side_effects", part:"Where you are", kind:"multi", q:"Which of these have you felt this past week?", hint:"Pick any that apply.", key:"side_effects", opts:C.side, only:["none"]},
+  {id:"struggles", part:"What's hard", kind:"multi", q:"What feels hardest right now?", hint:"Pick up to two.", key:"struggles", opts:C.struggle, max:2},
+  {id:"noise_freq", part:"What's hard", kind:"single", q:"How often do thoughts about food pull at you, even when you're not hungry?", key:"food_noise_freq", opts:C.noise},
+  {id:"noise_trig", part:"What's hard", kind:"multi", q:"What sets those thoughts off most?", hint:"Pick up to two.", key:"food_noise_triggers", opts:C.trigger, max:2, only:["nothing"]},
+  {id:"wins", part:"What you want", kind:"multi", q:"Beyond the scale, what would you most love to feel better about?", hint:"Pick up to two.", key:"win_areas", opts:C.win, max:2},
+  {id:"help", part:"What you want", kind:"single", q:"When a day gets hard, what helps you most?", key:"hard_day_help", opts:C.help},
+  {id:"checkin", part:"Your rhythm", kind:"single", q:"When is the best time for Kaj to check in?", hint:"Kaj sends nothing after 8 p.m.", key:"checkin_time", opts:C.checkin},
+  {id:"culture", part:"Your words", kind:"long", q:"Are there foods or traditions that matter to you?", optional:true, key:"culture_food",
+    hint:"Optional. Kaj helps you keep the foods you love in your life.", list:["Family recipes","Holiday meals","Foods from your culture"], max:600},
+  {id:"about", part:"Your words", kind:"long", q:"What do you want Kaj to know about you?", req:true, key:"about_me", max:1200,
+    list:["Diets or programs you've tried before","What you hope will be different this time"]},
+  {id:"age", part:"About you", kind:"single", q:"What's your age range?", key:"age_range", opts:C.age},
+  {id:"heard", part:"Almost done", kind:"heard", q:"How did you hear about Kaj?", key:"heard_from", opts:C.heard},
+  {id:"tz", part:"About you", kind:"single", q:"What's your time zone?", key:"time_zone", opts:C.tz}
+];
+function visible(){ return STEPS.filter(function(s){ return !s.show || s.show(); }); }
+function val(v){ return typeof v === "function" ? v() : v; }
+
+var stage = document.getElementById("stage"), dockin = document.getElementById("dockin"), dock = document.getElementById("dock");
+var backBtn = document.getElementById("back"), prog = document.getElementById("prog");
+var history = [], current = null, sending = false, finished = false;
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+function show(step){
+  current = step;
+  var vs = visible(), idx = vs.indexOf(step);
+  prog.style.width = Math.round(idx/vs.length*100)+"%";
+  backBtn.hidden = history.length===0;
+  stage.innerHTML = ""; dockin.innerHTML = ""; dock.hidden = false;
+  var el = document.createElement("section"); el.className="step enter"; el.setAttribute("data-step", step.id);
+  stage.appendChild(el);
+  R[step.kind](step, el);
+  window.scrollTo(0,0);
+  var h=el.querySelector("h1"); if(h){ h.tabIndex=-1; try{ h.focus({preventScroll:true}); }catch(e){} }
+}
+function next(){
+  var vs = visible(), i = vs.indexOf(current);
+  if(i+1<vs.length){ history.push(current); show(vs[i+1]); } else finish();
+}
+backBtn.addEventListener("click",function(){ if(history.length && !sending) show(history.pop()); });
+document.getElementById("home").addEventListener("click",function(ev){
+  if(!finished && Object.keys(A).length && !window.confirm("Leave the survey? Your answers so far won\u2019t be saved.")) ev.preventDefault();
+});
+
+function head(el, s){
+  var h = "";
+  if(s.part) h += '<p class="eyebrow">'+esc(s.part)+'</p>';
+  h += '<h1>'+esc(val(s.q))+'</h1>';
+  if(s.hint) h += '<p class="hint">'+esc(val(s.hint))+'</p>';
+  if(s.list) h += '<ul class="list">'+s.list.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul>';
+  el.insertAdjacentHTML("beforeend", h);
+}
+function cta(text, fn, opts){
+  var b=document.createElement("button"); b.className="btn"+(opts&&opts.ghost?" ghost":""); b.type="button"; b.textContent=text;
+  b.addEventListener("click",fn); dockin.appendChild(b); return b;
+}
+function errEl(el){ var p=document.createElement("p"); p.className="err"; p.setAttribute("role","alert"); el.appendChild(p); return p; }
+
+var R = {};
+function e164(raw){
+  var d=String(raw||"").replace(/\D/g,"");
+  if(d.length===11 && d[0]==="1") d=d.slice(1);
+  if(d.length!==10 || /[01]/.test(d[0]) || /[01]/.test(d[3])) return null;
+  return "+1"+d;
+}
+function pretty(v){ var d=String(v||"").replace(/\D/g,""); if(d.length===11&&d[0]==="1") d=d.slice(1); d=d.slice(0,10);
+  if(d.length<4) return d; if(d.length<7) return "("+d.slice(0,3)+") "+d.slice(3); return "("+d.slice(0,3)+") "+d.slice(3,6)+" "+d.slice(6); }
+function phoneField(id, value){
+  return '<input class="in" id="'+id+'" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555 5555" value="'+esc(value?pretty(value):"")+'" enterkeyhint="next">';
+}
+function optsBox(n){ var box=document.createElement("div"); box.className="opts"+(n>6?" two":""); return box; }
+R.single = function(s, el){
+  head(el, s);
+  var list=val(s.opts), box=optsBox(list.length); box.setAttribute("role","radiogroup"); el.appendChild(box);
+  var oth=null, e=null;
+  if(s.other){
+    oth=document.createElement("div"); oth.className="field other";
+    oth.innerHTML='<label class="fl" for="f_'+s.other.key+'">'+esc(s.other.label)+' (Optional)</label><input class="in" id="f_'+s.other.key+'" type="text" maxlength="60" value="'+esc(A[s.other.key])+'">';
+  }
+  function otherMode(on){
+    if(!oth) return;
+    oth.hidden=!on; dock.hidden=!on;
+    if(on && !dockin.children.length) cta("Continue", function(){ var v=oth.querySelector("input").value.trim(); if(v) A[s.other.key]=v; else delete A[s.other.key]; route(s); });
+  }
+  list.forEach(function(o){
+    var b=document.createElement("button"); b.type="button"; b.className="opt"; b.setAttribute("role","radio");
+    var was = s.asList && Array.isArray(A[s.key]) ? A[s.key][0] : A[s.key];
+    b.setAttribute("aria-checked", was===o[0]?"true":"false"); b.textContent=o[1];
+    b.addEventListener("click",function(){
+      [].forEach.call(box.children,function(c){ c.setAttribute("aria-checked","false"); });
+      b.setAttribute("aria-checked","true"); A[s.key]= s.asList ? [o[0]] : o[0];   /* Nov 1: safety still sends as a list, so the server needs no change. */
+      if(s.other && o[0]===s.other.k){ otherMode(true); oth.querySelector("input").focus(); return; }
+      if(s.other) delete A[s.other.key];
+      otherMode(false);
+      setTimeout(function(){ route(s); }, 260);
+    });
+    box.appendChild(b);
+  });
+  if(oth){ el.appendChild(oth); }
+  dock.hidden = true;
+  otherMode(!!(s.other && A[s.key]===s.other.k));
+};
+function multiBox(el, list, cur, only, max, e){
+  var box=optsBox(list.length); el.appendChild(box);
+  function paint(){
+    [].forEach.call(box.children,function(b){
+      var k=b.getAttribute("data-k"), on=cur.indexOf(k)>-1;
+      b.setAttribute("aria-pressed", on?"true":"false");
+      b.classList.toggle("dim", !on && cur.length>=max && only.indexOf(k)<0);
+    });
+    if(box.onpaint) box.onpaint();
+  }
+  list.forEach(function(o){
+    var b=document.createElement("button"); b.type="button"; b.className="opt"; b.setAttribute("data-k",o[0]);
+    b.innerHTML='<span class="tick" aria-hidden="true"></span><span>'+esc(o[1])+'</span>';
+    b.addEventListener("click",function(){
+      if(e) e.textContent="";
+      var k=o[0], i=cur.indexOf(k);
+      if(i>-1){ cur.splice(i,1); }
+      else if(only.indexOf(k)>-1){ cur.length=0; cur.push(k); }
+      else {
+        for(var j=cur.length-1;j>=0;j--) if(only.indexOf(cur[j])>-1) cur.splice(j,1);
+        if(cur.length>=max){ if(e) e.textContent = max===2 ? "You can pick two. Tap one to change it." : "That's the most you can pick."; return; }
+        cur.push(k);
+      }
+      paint();
+    });
+    box.appendChild(b);
+  });
+  box.paint=paint; return box;
+}
+R.multi = function(s, el){
+  head(el, s);
+  var cur=(A[s.key]||[]).slice(), max=s.max||99;
+  var e=document.createElement("p"); e.className="err"; e.setAttribute("role","alert");
+  var box=multiBox(el, val(s.opts), cur, s.only||[], max, e);
+  el.appendChild(e); box.paint();
+  cta("Continue", function(){
+    if(!cur.length){ e.textContent = max<99 ? "Please pick at least one." : "Please pick "+(s.noun||"at least one")+"."; return; }
+    A[s.key]=cur.slice(); route(s);
+  });
+};
+R.select = function(s, el){
+  head(el, s);
+  var list = val(s.opts);
+  if(A[s.key] && !list.some(function(o){return o[0]===A[s.key];})) delete A[s.key];
+  el.insertAdjacentHTML("beforeend",'<div class="field"><select class="in" id="f_'+s.key+'"><option value="">Choose one</option>'+
+    list.map(function(o){ return '<option value="'+o[0]+'"'+(A[s.key]===o[0]?" selected":"")+'>'+esc(o[1])+'</option>'; }).join("")+'</select></div>');
+  var sel=el.querySelector("select"), e=errEl(el);
+  cta("Continue", function(){ if(!sel.value){ e.textContent="Please choose one."; return; } A[s.key]=sel.value; next(); });
+};
+R.long = function(s, el){
+  head(el, s);
+  el.insertAdjacentHTML("beforeend",'<div class="field"><textarea class="in" id="f_'+s.key+'" maxlength="'+s.max+'">'+esc(A[s.key])+'</textarea></div>');
+  var ta=el.querySelector("textarea"), e=errEl(el);
+  cta(s.optional?"Continue":"Continue", function(){
+    var v=ta.value.trim();
+    if(s.req && v.length<2){ e.textContent="Please share a little. Even one line helps Kaj."; ta.focus(); return; }
+    A[s.key]=v; next();
+  });
+  if(s.optional){ var sk=document.createElement("p"); sk.className="small"; sk.textContent="Leave it blank to skip."; dockin.appendChild(sk); }
+};
+R.heard = function(s, el){
+  head(el, s);
+  var box=document.createElement("div"); box.className="opts"; box.setAttribute("role","radiogroup"); el.appendChild(box);
+  var ref=document.createElement("div"); ref.className="field";
+  ref.innerHTML='<label class="fl" for="f_ref">Who sent you our way? Share their mobile number so we can thank them. (Optional)</label>'+phoneField("f_ref",A.referrer_phone);
+  var e=errEl(el);
+  C.heard.forEach(function(o){
+    var b=document.createElement("button"); b.type="button"; b.className="opt"; b.setAttribute("role","radio");
+    b.setAttribute("aria-checked",A.heard_from===o[0]?"true":"false"); b.textContent=o[1];
+    b.addEventListener("click",function(){ [].forEach.call(box.children,function(c){c.setAttribute("aria-checked","false");}); b.setAttribute("aria-checked","true"); A.heard_from=o[0]; ref.hidden=o[0]!=="referral"; e.textContent=""; });
+    box.appendChild(b);
+  });
+  el.appendChild(ref); ref.hidden = A.heard_from!=="referral";
+  var ri=ref.querySelector("input"); ri.addEventListener("input",function(){ ri.value=pretty(ri.value); });
+  cta("Continue", function(){
+    if(!A.heard_from){ e.textContent="Please choose one."; return; }
+    if(A.heard_from==="referral" && ri.value.trim()){ var v=e164(ri.value); if(!v){ e.textContent="That number doesn't look right. Fix it or leave it blank."; return; } A.referrer_phone=v; }
+    else delete A.referrer_phone;
+    next();
+  });
+};
+
+function route(s){
+  if(s.id==="age" && A.age_range==="under_18") return under18();
+  next();
+}
+function screen(title, lines){
+  finished=true; A={}; history=[]; backBtn.hidden=true; dock.hidden=true; prog.style.width="100%";
+  stage.innerHTML='<section class="step enter"><h1>'+esc(title)+'</h1><div class="prose">'+lines.map(function(x){ return "<p>"+esc(x)+"</p>"; }).join("")+'</div></section>';
+  window.scrollTo(0,0);
+}
+function post(answers){
+  return fetch(ENDPOINT+"/survey/mine/"+encodeURIComponent(code),{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({version:VERSION, submitted_at:new Date().toISOString(), answers:answers})});
+}
+/* The approved under 18 screen, from /join. None of her answers are sent, only the age choice, so the server can tell Barth. */
+function under18(){
+  post({age_range:"under_18"}).catch(function(){});
+  screen("Thank you for your interest.", ["Kaj is built for adults, so we can\u2019t welcome you yet.","We\u2019d love to hear from you after your 18th birthday."]);
+}
+/* The last answer sends. The done screen shows only once the server has saved it. */
+function finish(){
+  if(sending) return;
+  sending=true;
+  var a={}, vs=visible();
+  for(var k in A) if(A[k]!=="") a[k]=A[k];
+  if(!vs.some(function(s){ return s.id==="shot_day"; })) delete a.shot_day;
+  [].forEach.call(stage.querySelectorAll("button"),function(b){ b.disabled=true; });
+  post(a).then(function(r){
+    if(r.status===404){ goHome(); return; }
+    if(!r.ok) throw new Error(r.status);
+    screen(DONE.title, DONE.lines);
+  }).catch(function(){
+    sending=false;
+    show(current);
+    var e=errEl(stage.querySelector(".step")); e.textContent=SEND_FAILED;
+    dock.hidden=false; dockin.innerHTML=""; cta("Continue", finish);
+  });
+}
+
+if(!/^[a-z2-9]{10}$/.test(code)){ goHome(); return; }
+fetch(ENDPOINT+"/survey/mine/"+encodeURIComponent(code))
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(d){ if(d.open) show(STEPS[0]); else screen(DONE.title, DONE.lines); })
+  .catch(goHome);
+})();
+</script>
+</body>
+</html>
