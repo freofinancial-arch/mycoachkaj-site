@@ -10,13 +10,16 @@
      Text 3 carries mycoachkaj.com/meet/ plus her code. That path has no file, so it lands here and goes to the tap flow page.
      Plain /meet still has its own file, meet/index.html, and still opens the survey. No words of its own.
      An old or wrong code under /meet/ opens plain /meet, so she can still start (Barth, Dec 20, about 10:35 p.m. Eastern).
+     E22x. mycoachkaj.com/survey/ plus her private code goes to the short survey the same way (Barth, Dec 27).
      Any other missing path goes to the home page (Barth, Dec 20, about 10:33 p.m. Eastern). -->
 <style>html,body{margin:0;background:#FBF6F3}</style>
 <script>
 (function () {
   var path = location.pathname || "";
   var m = /^\/meet\/([A-Za-z0-9]{4,12})\/?$/.exec(path);
+  var s = /^\/survey\/([A-Za-z0-9]{10})\/?$/.exec(path);
   if (m) location.replace("/meet/tap/?c=" + encodeURIComponent(m[1].toLowerCase()));
+  else if (s) location.replace("/survey/?c=" + encodeURIComponent(s[1].toLowerCase()));
   else if (/^\/meet\//i.test(path)) location.replace("/meet");
   else location.replace("/");
 })();
