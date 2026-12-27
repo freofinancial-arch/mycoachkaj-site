@@ -80,6 +80,7 @@ test('E22x: her link opens 15 questions in order, and her answers send once', as
   assert.equal(posts.length, 0, 'something was sent before she finished');
   await tap(page, 'Pacific');
   await page.getByText("You're all set.").waitFor();
+  assert.ok((await page.locator('.bar').boundingBox()).width > 300, 'the progress line does not cross the screen');
   assert.equal(posts.length, 1);
   assert.equal(posts[0].version, 'survey_short_v1_2026-12-27');
   assert.deepEqual(posts[0].answers, {
