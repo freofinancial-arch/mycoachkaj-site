@@ -142,3 +142,22 @@ test('E22x: a finished link shows the last screen; a wrong code or no code goes 
     await page.close();
   }
 });
+
+test('E22x: the Which one box and the referral box show only when she picks them', async () => {
+  const { page, posts } = await open();
+  await step(page, 'medication');
+  assert.equal(await page.locator('#f_medication_other').isVisible(), false);
+  await tap(page, 'Other');
+  assert.equal(await page.locator('#f_medication_other').isVisible(), true);
+  await page.fill('#f_medication_other', 'Saxenda'); await cont(page); await step(page, 'duration');
+  await page.click('#back'); await tap(page, 'Zepbound');
+  await page.selectOption('select', 'm4'); await cont(page); await step(page, 'shot_day');
+  assert.equal(posts.length, 0);
+  await page.close();
+  const two = await open();
+  await walk(two.page, { until: 'heard' });
+  assert.equal(await two.page.locator('#f_ref').isVisible(), false);
+  await tap(two.page, 'Someone referred me');
+  assert.equal(await two.page.locator('#f_ref').isVisible(), true);
+  await two.page.close();
+});
